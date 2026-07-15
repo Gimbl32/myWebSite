@@ -1,1 +1,14 @@
-<p>user-component works!</p>
+<h2>Users:</h2>
+
+<form class Users>
+<ul>
+  @for (user of users(); track user.id) {
+    <li>
+      Name: {{ user.name }} |
+      Age: {{ user.age }} |
+      Email: {{ user.email }} |
+      ID: {{ user.id }}
+    </li>
+  }
+</ul>
+</form>

@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { IUser } from '../models/user.model/user.model';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -12,6 +13,11 @@ export class UserService {
 
     getUsers() : Observable<IUser[]>
     {
-        return this.http.get<IUser[]>('/users');
+        return this.http.get<IUser[]>(environment.apiUrl);
+    }
+
+    addNewUser(newUser: IUser) : Observable<boolean>
+    {
+       return  this.http.post<boolean>(environment.apiUrl , newUser);
     }
 }

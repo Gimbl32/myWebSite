@@ -11,13 +11,29 @@ import { IUser } from '../models/user.model/user.model';
 export class UserService {
     constructor(private http: HttpClient) {}    
 
+    getUser(someUser : IUser) : Observable<IUser>
+    {
+        return this.http.get<IUser>(environment.apiUrl + someUser.id!)
+    }
+    
     getUsers() : Observable<IUser[]>
     {
         return this.http.get<IUser[]>(environment.apiUrl);
     }
 
-    addNewUser(newUser: IUser) : Observable<boolean>
+    addNewUser(newUser: IUser) : Observable<IUser>
+    {  
+       return  this.http.post<IUser>(environment.apiUrl , newUser); 
+    }
+
+    deleteUser(someUser : IUser) : Observable<boolean>
     {
-       return  this.http.post<boolean>(environment.apiUrl , newUser);
+        return this.http.delete<boolean>(environment.apiUrl + someUser.id!);
+    }
+
+    editUser(someUser : IUser) : Observable<IUser>
+    {
+        return this.http.put<IUser>(environment.apiUrl + someUser.id! , someUser)
     }
 }
+

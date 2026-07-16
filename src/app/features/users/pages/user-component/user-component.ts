@@ -6,7 +6,7 @@ import { FormsModule  } from '@angular/forms';
 
 @Component({
   selector: 'app-user-component',
-  imports: [ CommonModule],
+  imports: [ CommonModule ,FormsModule],
   standalone: true,
   templateUrl: './user-component.html',
   styleUrl: './user-component.css',
@@ -14,15 +14,39 @@ import { FormsModule  } from '@angular/forms';
 
 export class UserComponent implements OnInit
 {
+
+    user: IUser = {  
+    name: '',
+    email: '',
+    age: 0
+  };
+
   
   users = signal<IUser[]>([]);
 
-  constructor(public userService : UserService
-) {}
+  EditUser : IUser = {
+    id: '',
+    name: '', 
+    email: '',
+    age: 0
+  };
+
+  constructor( public userService : UserService) {}
 
     ngOnInit(): void {
       
       this.showUsers();
+    }
+
+    showThisUser():void{
+        this.userService.getUser(this.user).subscribe({
+          next: user => {
+            
+          },
+          error: err=>{
+            console.error("Error" , err)
+          }
+        });
     }
 
     showUsers(): void{
@@ -39,5 +63,60 @@ export class UserComponent implements OnInit
       });
       
     }
+
+    CreateNewUser() : void {
+        
+
+        this.userService.addNewUser(this.user).subscribe({
+        next: user => {
+        if (user)
+        {
+            console.log("The new user is : " , user.name , " | " , user.email , " | " , user.age , " | " , user.id );
+            this.users.update(users=>[...users ,  user]);          
+        }
+        },
+        error:err => {
+          console.error("Error", err)
+        }
+      });
+      
+    }
+
+    deleteThisUser() : void {
+      this.userService.deleteUser(this.user).subscribe({
+        next: result => {
+          
+             console.log("Is the enemy deleted? " , result);
+             this.users.update(users=>users.filter(u => u.id !== this.user.id));
+             this.user.id = '';
+            
+        },
+
+        error:err =>{
+          console.error("Error" , err);
+        }
+      });
+    }
+
+    editThisUser() : void {
+      
+      this.userService.editUser(this.EditUser).subscribe({
+        next: user=> {
+            console.log("Edited user are " , user);
+            this.showUsers();
+            this.EditUser.id = '';
+            this.EditUser.email = '';
+            this.EditUser.name = '';
+            this.EditUser.age = 0;
+        },
+          
+        error:err =>{
+          console.error("Error" , err);
+        }
+      });
+    }
+
+
+    
 }
 

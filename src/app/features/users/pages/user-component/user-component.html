@@ -1,7 +1,78 @@
-<h2>Users:</h2>
 
-<form class Users>
-<ul>
+<h3>Create User</h3>
+<form class="create-user">
+
+        <input name = "name"
+        [(ngModel)] = "user.name"
+        type="text" placeholder="Name" >
+
+        <input name = "email"
+        [(ngModel)] = "user.email"  
+         matInput type="email" placeholder="Email">
+        <input name = "age" 
+        [(ngModel)] = "user.age"      
+        type="number" placeholder="Age">
+        
+        <button type="button" (click)="CreateNewUser()">Add User</button>
+</form>
+
+<h3>Search your user</h3>
+<form class="user-searching">
+      <input 
+        name = "id" class="Search_This_User_Input"
+        [(ngModel)] = "user.id"
+         type="text" placeholder="Put here an Id of User that will be find"
+         >
+
+        <button type="button" (click)="showThisUser()">Search</button>
+</form>
+
+<h3>Edit User</h3>
+<form class="edit-user">
+  <input
+  name = "id" class="edit-input" [(ngModel)] = "EditUser.id" 
+  type="text" placeholder="Put here an Id of User that will be edit">
+  
+  <input name = "name" [(ngModel)] = "EditUser.name" type="text" placeholder="New name or default">
+  <input name = "email" [(ngModel)] = "EditUser.email" matInput type="email" placeholder="New E-mail or default">
+
+  <input name = "age" [(ngModel)] = "EditUser.age" type="number" placeholder="New age or default">
+  
+  <button name="editButton" type="button" (click)="editThisUser()">Edit</button>
+      
+</form>
+
+<h3>Delete User</h3>
+<form class="delete-user">
+
+  <input 
+  name = "id" class="delete-input"
+  [(ngModel)] = "user.id"
+  type="text" placeholder="Put here an Id of User that will be executed"
+  >
+
+  <button type="button" (click)="deleteThisUser()" >Destroy</button>
+  
+</form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h3>Users:</h3>
+
+<form class="Users">
+<ol>
   @for (user of users(); track user.id) {
     <li>
       Name: {{ user.name }} |
@@ -10,5 +81,6 @@
       ID: {{ user.id }}
     </li>
   }
-</ul>
+</ol>
 </form>
+

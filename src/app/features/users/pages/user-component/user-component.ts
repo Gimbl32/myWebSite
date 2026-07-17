@@ -1,8 +1,10 @@
-import { Component , OnInit,  signal } from '@angular/core';
+import { Component , OnInit,  signal  } from '@angular/core';
 import { IUser} from '../../../../core/models/user.model/user.model'; 
 import { UserService } from '../../../../core/services/user-service';
 import { CommonModule } from '@angular/common';
 import { FormsModule  } from '@angular/forms';
+
+
 
 @Component({
   selector: 'app-user-component',
@@ -31,6 +33,11 @@ export class UserComponent implements OnInit
     age: 0
   };
 
+  UserID: string = '';
+    
+
+ SearchingUser = signal<IUser | null>(null);
+
   constructor( public userService : UserService) {}
 
     ngOnInit(): void {
@@ -38,15 +45,21 @@ export class UserComponent implements OnInit
       this.showUsers();
     }
 
-    showThisUser():void{
-        this.userService.getUser(this.user).subscribe({
-          next: user => {
-            
-          },
-          error: err=>{
-            console.error("Error" , err)
-          }
-        });
+    showThisUser(): void {
+
+    this.userService.getUser(this.UserID).subscribe({
+
+      next: user => {
+        this.SearchingUser.set(user);
+         
+      },
+
+      error: err => {
+        console.error(err);
+      }
+
+         });
+
     }
 
     showUsers(): void{
@@ -114,9 +127,6 @@ export class UserComponent implements OnInit
           console.error("Error" , err);
         }
       });
-    }
-
-
-    
+    } 
 }
 

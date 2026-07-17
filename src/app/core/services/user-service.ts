@@ -11,9 +11,9 @@ import { IUser } from '../models/user.model/user.model';
 export class UserService {
     constructor(private http: HttpClient) {}    
 
-    getUser(someUser : IUser) : Observable<IUser>
+    getUser(id: string) : Observable<IUser>
     {
-        return this.http.get<IUser>(environment.apiUrl + someUser.id!)
+        return this.http.get<IUser>(environment.apiUrl + id!)
     }
     
     getUsers() : Observable<IUser[]>

@@ -16,16 +16,29 @@
         <button type="button" (click)="CreateNewUser()">Add User</button>
 </form>
 
-<h3>Search your user</h3>
-<form class="user-searching">
-      <input 
-        name = "id" class="Search_This_User_Input"
-        [(ngModel)] = "user.id"
-         type="text" placeholder="Put here an Id of User that will be find"
-         >
+<form (submit)="$event.preventDefault()">
 
+  <h3>Search your user</h3>
+
+      <input class="UserIDInput" name="UserID" type="text" [(ngModel)]="UserID" (ngModelChange)="UserID=$event" placeholder="Write an Id">
+       
         <button type="button" (click)="showThisUser()">Search</button>
+        <div>
+            @if(SearchingUser())
+          {
+          <h3>User Info's :</h3>
+
+          <a>ID : {{SearchingUser()?.id}}</a><br>
+          <a>Name : {{SearchingUser()?.name}}</a><br>
+          <a>Age : {{SearchingUser()?.age}}</a><br>
+          <a>E-mail : {{SearchingUser()?.email}}</a>
+          }
+        </div>
+        
 </form>
+       
+      
+
 
 <h3>Edit User</h3>
 <form class="edit-user">
@@ -54,20 +67,6 @@
   <button type="button" (click)="deleteThisUser()" >Destroy</button>
   
 </form>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 <h3>Users:</h3>
 

@@ -1,6 +1,7 @@
 
-<h3>Create User</h3>
 <form class="create-user">
+  
+  <h3>Create User</h3>
 
         <input name = "name"
         [(ngModel)] = "user.name"
@@ -16,70 +17,75 @@
         <button type="button" (click)="CreateNewUser()">Add User</button>
 </form>
 
-<form (submit)="$event.preventDefault()">
+<form>
 
   <h3>Search your user</h3>
 
       <input class="UserIDInput" name="UserID" type="text" [(ngModel)]="UserID" (ngModelChange)="UserID=$event" placeholder="Write an Id">
        
         <button type="button" (click)="showThisUser()">Search</button>
-        <div>
-            @if(SearchingUser())
-          {
-          <h3>User Info's :</h3>
 
-          <a>ID : {{SearchingUser()?.id}}</a><br>
-          <a>Name : {{SearchingUser()?.name}}</a><br>
-          <a>Age : {{SearchingUser()?.age}}</a><br>
-          <a>E-mail : {{SearchingUser()?.email}}</a>
+
+        <div class="Result">
+          @if(SearchingUser())
+          {
+            <h3>User Info's :</h3>
+
+            <p>ID : {{SearchingUser()?.id}}</p><br>
+            <p>Name : {{SearchingUser()?.name}}</p><br>
+            <p>Age : {{SearchingUser()?.age}}</p><br>
+            <p>E-mail : {{SearchingUser()?.email}}</p>
           }
         </div>
         
 </form>
        
-      
-
-
-<h3>Edit User</h3>
 <form class="edit-user">
-  <input
-  name = "id" class="edit-input" [(ngModel)] = "EditUser.id" 
-  type="text" placeholder="Put here an Id of User that will be edit">
-  
-  <input name = "name" [(ngModel)] = "EditUser.name" type="text" placeholder="New name or default">
-  <input name = "email" [(ngModel)] = "EditUser.email" matInput type="email" placeholder="New E-mail or default">
+  <h3>Edit User</h3>
 
-  <input name = "age" [(ngModel)] = "EditUser.age" type="number" placeholder="New age or default">
+  <input name = "id" id="edit-input_id" [(ngModel)] = "EditUser.id" type="text" placeholder="Put here an Id of User that will be edit">
+  
+  <input id="edit-input_name" name = "name" [(ngModel)] = "EditUser.name" type="text" placeholder="New name or default">
+  <input id="edit-input_Email" name = "email" [(ngModel)] = "EditUser.email" matInput type="email" placeholder="New E-mail or default">
+  <input id="edit-input_age" name = "age" [(ngModel)] = "EditUser.age" type="number" placeholder="New age or default">
   
   <button name="editButton" type="button" (click)="editThisUser()">Edit</button>
       
 </form>
 
-<h3>Delete User</h3>
+
 <form class="delete-user">
+  <h3>Delete User</h3>
 
   <input 
-  name = "id" class="delete-input"
+  name = "id" id="delete-input"
   [(ngModel)] = "user.id"
   type="text" placeholder="Put here an Id of User that will be executed"
   >
 
-  <button type="button" (click)="deleteThisUser()" >Destroy</button>
-  
+  <button type="button" (click)="deleteThisUser()" >Destroy</button> 
 </form>
+
 
 <h3>Users:</h3>
-
-<form class="Users">
-<ol>
-  @for (user of users(); track user.id) {
-    <li>
-      Name: {{ user.name }} |
-      Age: {{ user.age }} |
-      Email: {{ user.email }} |
-      ID: {{ user.id }}
-    </li>
-  }
-</ol>
-</form>
+<table class="Users">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Age</th>
+      <th>E-mail</th>
+      <th>ID</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (user of users(); track user.id) {
+      <tr>
+         <td>{{user.name}}</td>
+         <td>{{user.age}}</td>
+         <td>{{user.email}}</td>
+         <td>{{user.id}}</td>
+      </tr>
+    }
+  </tbody>
+</table>
 

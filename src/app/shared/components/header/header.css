@@ -1,15 +1,59 @@
-.a{
-    border: solid;
-    color:blue;
-}
+
 
 header{
-    background-color: hsl(219, 42%, 67%);
+    min-height: 180px;
+    background-color: #2A3132;
+    background-image: url('https://www.designerinaction.de/wp-content/uploads/2023/06/digitale-kunst-pixel-art.jpg');
+    background-repeat: no-repeat;
+   
+    background-size: 1500px 200px;
     
+    background-position:100% 0%;
+    background-attachment: fixed;
 }
 
+h1 {
+    color:#90AFC5;
+    padding: 10px 30px;
+}
+h3{
+    color: #F4F4EF;
+}
 
+nav {
+    list-style: none;
+    display: block;
+    float: none;
+    width: 50%;
+    margin-left: 25%;
+    text-align:center;
+    margin-bottom: 50px;
+}
 
+nav a{
+   color :#A01D26; 
+}
 
+nav li{
+    display: inline-block;
+    background:  #2A3132;
+    border-bottom: 8px solid #90AFC5;
+    padding: 0 20px;
+}
+
+nav li:hover{
+    color: #90AFC5;
+    background: #F4F4EF;
+    border-radius: 5px;
+    border-color: #ACBEBE;
+}
+
+nav li:hover a{
+    color: #20232A;
+}
+
+nav li:not(:last-of-type){
+    margin-right:20px;
+}
 
 

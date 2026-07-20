@@ -1,3 +1,48 @@
 footer{
-    background-color: rgb(127, 201, 201);
+    background-color: #2A3132;
 }
+
+h3{
+    color: #ACBEBE;
+    padding: 6px ;
+}
+
+.Contacts {
+    list-style: none;
+    display: block;
+    float: none;
+    width: 50%;
+    margin-left: 25%;
+    text-align:center;
+
+}
+
+.Contacts a{
+   color :#A01D26; 
+}
+
+.Contacts li{
+    display: inline-block;
+    background:  #2A3132;
+    border-bottom: 10px solid #90AFC5;
+    padding: 10px 20px;
+}
+
+
+
+.Contacts li:hover{
+    color: #90AFC5;
+    background: #F4F4EF;
+    border-radius: 5px;
+    border-color: #ACBEBE;
+}
+
+.Contacts li:hover a{
+    color: #20232A;
+}
+
+.Contacts li:not(:last-of-type){
+    margin-right:40px;
+}
+
+

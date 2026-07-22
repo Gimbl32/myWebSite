@@ -3,7 +3,8 @@ footer{
 }
 
 h3{
-    color: #ACBEBE;
+    text-shadow: 3px 3px 0 #A01D26;
+    color: #F4F4EF;
     padding: 6px ;
 }
 
@@ -24,8 +25,11 @@ h3{
 .Contacts li{
     display: inline-block;
     background:  #2A3132;
+    border: 2px solid #F4F4EF;
+    border-radius: 5px;
     border-bottom: 10px solid #90AFC5;
     padding: 10px 20px;
+    margin: 5px;
 }
 
 

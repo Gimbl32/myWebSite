@@ -20,7 +20,7 @@ export class UserComponent implements OnInit
     user: IUser = {  
     name: '',
     email: '',
-    age: 0
+    age: null,
   };
 
   
@@ -30,7 +30,7 @@ export class UserComponent implements OnInit
     id: '',
     name: '', 
     email: '',
-    age: 0
+    age: null,
   };
 
   UserID: string = '';

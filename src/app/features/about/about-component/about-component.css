@@ -1,0 +1,79 @@
+
+.aboutMe{
+    color:#D5D6D2;   
+
+    margin-top:3%;
+    margin-left: 5%;
+    margin-right: 5%;
+    margin-bottom: 3%;
+
+    padding: 5px;
+    padding-left: 60px;
+    padding-right: 60px;
+
+    display:block;
+
+    background-color: #3A5199;
+    border:3px solid #1E1F26;
+    border-radius: 5px;
+    
+    text-align: center;
+}
+
+h2{
+    text-shadow:4px 3px 0 #1E1F26;
+    color: #A01D26;
+    margin-top: 2%;
+    margin-left:45%;
+    padding: 5px;
+    display:inline-block;
+    border: 3px solid #3A5199;
+    background-color: #283655;
+}
+
+h3{
+    text-shadow:2px 2px 0 #90AFC5;
+    color: #283655;
+    margin-top: 2%;
+    margin-left:1%;
+    margin-bottom: 1%;
+    padding: 5px;
+
+    display:inline-block;
+    border: 3px solid #CDAB81;
+    background-color: #D5D6D2;
+    border-radius: 5px;
+}
+
+p{
+    text-shadow: 3px 3px 0 #1E1F26;
+    text-align: left;
+    margin:4px;
+    margin-bottom: 8px;
+    padding: 5px;;
+}
+
+.panels{
+   display: flex;
+   justify-content: space-between;
+   align-items: flex-start;
+}
+
+.left-panel{
+    width:70%;
+}
+
+
+.right-panel{
+    width:25%;
+}
+
+.right{
+    margin-left:-7%;
+    margin-bottom: 30px;
+}
+
+.left{
+    margin-left: -70%;
+     margin-bottom: 30px;
+}

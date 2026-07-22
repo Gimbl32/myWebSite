@@ -10,9 +10,11 @@ export const routes: Routes =
      {
       path: '', component: MainLayout, children: 
       [
+        
          {
             path: 'users',
-            component: UserComponent
+            component: UserComponent,
+         
          },
          {
             path:'home',
